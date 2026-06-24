@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(curl *)",
+      "PowerShell(Invoke-WebRequest -Uri http://127.0.0.1:5000 -UseBasicParsing | Select-Object -ExpandProperty Content | Select-Object -First 80)"
+    ]
+  }
+}
