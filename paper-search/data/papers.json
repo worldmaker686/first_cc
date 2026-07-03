@@ -1,71 +1,219 @@
 {
-  "updated_at": "2026-06-11T13:19:12.111805",
-  "papers": [
+  "updated_at": "2026-07-03T08:41:43.168943+00:00",
+  "runs": [
     {
-      "title": "Reroute, Don't Remove: Recoverable Visual Token Routing for Vision-Language Models",
-      "authors": [
-        "Cheng-Yu Yang",
-        "Shao-Yuan Lo",
-        "Yu-Lun Liu"
-      ],
-      "summary": "Vision-language models (VLMs) project images into hundreds to thousands of visual tokens, making decoder inference expensive in both attention computation and KV-cache memory. Existing visual-token reduction methods largely follow a rank-and-remove paradigm: they score visual tokens, keep a compact subset, and permanently discard the rest. We show that this irreversible action is fragile because visual-token importance changes across decoder depth; tokens ranked low at one stage may become relevant in later layers, especially for grounding-sensitive queries. We propose Reroute, a training-free plug-in that replaces removal with recoverable routing. At each routing stage, selected vision tokens pass through decoder blocks, while deferred tokens bypass the stage and re-enter the candidate pool at the next routing decision. Reroute reuses existing attention-score ranking rules and stage-wise schedules, preserving the theoretical TFLOPs and KV-cache budget class of the pruning method it augments. Across FastV, PDrop, and Nüwa variants on LLaVA-1.5 and Qwen backbones, reroute improves grounding under aggressive token reduction while maintaining general VQA performance. These results suggest that VLM token reduction should not be viewed only as irreversible pruning, but also as recoverable routing. The code can be found here: https://github.com/elmma/mllm-reroute/",
-      "published": "2026-06-10T17:59:57Z",
-      "url": "https://arxiv.org/abs/2606.12412v1"
-    },
-    {
-      "title": "FACTR 2: Learning External Force Sensing for Commodity Robot Arms Improves Policy Learning",
-      "authors": [
-        "Steven Oh",
-        "Jason Jingzhou Liu",
-        "Tony Tao",
-        "Philip Han",
-        "Kenneth Shaw",
-        "Satoshi Funabashi",
-        "Ruslan Salakhutdinov",
-        "Deepak Pathak"
-      ],
-      "summary": "Contact-rich manipulation requires force sensitivity, but many robot arms lack dedicated force sensors due to their high cost. We present Neural External Torque Estimation (NEXT), a data-driven method that estimates external joint torques without needing any dedicated force sensors. NEXT trains in 1 minute from only 10 minutes of free-motion data, yet achieves estimates comparable to dedicated joint-torque sensors. NEXT enables force-feedback teleoperation on low-cost arms and improves policy learning through Force-Informed Re-Sampling Training (FIRST), which up-samples pre-contact and contact segments during behavior cloning. Across five long-horizon tasks, FIRST outperforms prior force-aware policies by over 17% in task progress. Together, NEXT and FIRST bring force-aware teleoperation and policy learning to off-the-shelf robots without additional sensing hardware. Video results and code are available at https://jasonjzliu.com/factr2",
-      "published": "2026-06-10T17:59:35Z",
-      "url": "https://arxiv.org/abs/2606.12406v1"
-    },
-    {
-      "title": "DIRECT: When and Where Should You Allocate Test-Time Compute in Embodied Planners?",
-      "authors": [
-        "Jadelynn Dao",
-        "Milan Ganai",
-        "Yasmina Abukhadra",
-        "Ajay Sridhar",
-        "Mozhgan Nasr Azadani",
-        "Katie Luo",
-        "Clark Barrett",
-        "Jiajun Wu",
-        "Chelsea Finn",
-        "Marco Pavone"
-      ],
-      "summary": "Vision-Language Models (VLMs) are increasingly deployed as high-level planners for embodied agents, with an emerging strategy of scaling test-time compute to improve capability. However, we observe that doing so increases latency, token usage, and FLOPs while yielding uneven, often diminishing gains in downstream success, limiting where embodied agents can be deployed. We argue that choosing when and where to spend test-time compute is central to bringing frontier performance to the real world. We introduce DIRECT, a routing framework that uses multimodal scene context to allocate compute per prompt, improving the success--cost Pareto frontier over fixed model selection. Across three dominant scaling axes, namely chain-of-thought depth, model size, and memory history, our experiments on VLABench and RoboMME show that test-time compute is not a uniform lever: different axes yield qualitatively distinct capability gains. We validate these insights on a physical Franka arm in a DROID setup spanning zero-shot manipulation and long-horizon chaining, where our router matches or exceeds a stronger model's success rate at up to 65% lower average latency. Ultimately, our results show that naively scaling test-time compute is wasteful, and that DIRECT can provide frontier-level embodied planning in robotic systems at a fraction of the cost. Project page can be found at jadee-dao.github.io/direct/.",
-      "published": "2026-06-10T17:58:49Z",
-      "url": "https://arxiv.org/abs/2606.12402v1"
-    },
-    {
-      "title": "Redesign Mixture-of-Experts Routers with Manifold Power Iteration",
-      "authors": [
-        "Songhao Wu",
-        "Ang Lv",
-        "Ruobing Xie",
-        "Yankai Lin"
-      ],
-      "summary": "Router is the cornerstone component to the Mixture-of-Experts models. Serving as expert proxies, the rows of the router matrix compute their similarity to the MoE inputs to determine which subset of experts is activated. Ideally, each router row is designed to encode the expert matrix into this representative vector, such that its dot-product with token can better reflect token-expert affinity. However, there exists no design principles to enforce this condensation. In this paper, we propose to align each router row with the principal singular direction of the associated expert, as this direction provides the most expressive mathematical description of a matrix. Based on this principle, we propose a router redesign with Manifold Power Iteration (MPI). Specifically, it introduces a \"Power-then-Retract\" paradigm, where a power iteration step is performed on the router weights, followed by a retraction to impose a norm constraint to ensure both efficiency and stability. Theoretically, we show that MPI drives router rows to converge toward the principal singular directions of associated experts. Empirically, we pretrain MoE model across scales from 1B to 11B parameters to confirm that this alignment facilitates more effective MoE models.",
-      "published": "2026-06-10T17:57:36Z",
-      "url": "https://arxiv.org/abs/2606.12397v1"
-    },
-    {
-      "title": "System Report for CCL25-Eval Task 5: New Dataset and LoRA-Fine-Tuned Qwen2.5",
-      "authors": [
-        "Haotao Xie"
-      ],
-      "summary": "Recently, large language models (LLMs) have achieved promising progress in the fields of classical Chinese translation and the generation of classical poetry. However, domain-specific research on precise translation and affective-semantic understanding of classical poetry remains limited. The main challenge is that most studies treat the poetic appreciation task as a general-domain problem, neglecting the distinctive features of poetic appreciation, while high-quality and domain-specific datasets are extremely limited. To address this limitation, we decompose the task into three subtasks: term interpretation, semantic interpretation, and emotional inference. Based on multiple open-source datasets, we perform data cleansing and alignment to construct the Classical Chinese Poetry Instruction Pair Dataset (CCPoetry-49K), which comprises 49,404 high-quality instruction-response pairs explicitly optimized for this domain. We then propose a domain-specialized LLM, called PoetryQwen, by applying Low-Rank Adaptation (LoRA) to fine-tune the Qwen2.5-14B model. Experimental results on the CCL25-Eval Task 5 benchmark demonstrate that PoetryQwen achieves a score of 0.757, representing a 9.7% improvement over the Qwen2.5-14B-Instruct baseline (0.690). These findings clearly indicate that PoetryQwen significantly enhances performance in precise translation and emotional understanding of classical poetry. We present new dataset and methodological considerations intended to support the domain-specific optimization of LLMs.",
-      "published": "2026-06-10T17:54:32Z",
-      "url": "https://arxiv.org/abs/2606.12392v1"
+      "updated_at": "2026-07-03T08:41:43.168943+00:00",
+      "papers": [
+        {
+          "id": "http://arxiv.org/abs/2607.02517v1",
+          "title": "WorldDirector: Building Controllable World Simulators with Persistent Dynamic Memory",
+          "authors": [
+            "Hanlin Wang",
+            "Hao Ouyang",
+            "Qiuyu Wang",
+            "Wen Wang",
+            "Qingyan Bai",
+            "Ka Leong Cheng",
+            "Yue Yu",
+            "Yixuan Li",
+            "Yihao Meng",
+            "Zichen Liu",
+            "Yanhong Zeng",
+            "Yujun Shen",
+            "Qifeng Chen"
+          ],
+          "summary": "We present WorldDirector, a highly controllable video world model framework designed for persistent dynamic object memory and unrestricted viewpoint exploration. Unlike existing world models that entangle physical dynamics with pixel rendering and rely on continuous visual observation to sustain motion, our framework explicitly decouples semantic motion orchestration from visual generation. By leveraging an LLM to coordinate 3D trajectories with camera movements and subsequently employing these orchestrated trajectories as control signals for video generation, our approach ensures strict physical logic and appearance stability, successfully preserving the exact visual identities of dynamic entities even when they re-enter the scene after prolonged periods out of view. Experimental results demonstrate that our method supports the synthesis of complex and extended events with unprecedented controllability and persistent dynamic object memory. Project Page: https://worlddirector.github.io/",
+          "published": "2026-07-02T17:59:59Z",
+          "updated": "2026-07-02T17:59:59Z",
+          "url": "https://arxiv.org/abs/2607.02517v1",
+          "categories": [
+            "cs.CV"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02517v1",
+            "pdf": "https://arxiv.org/pdf/2607.02517v1",
+            "code": "",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02516v1",
+          "title": "Alignment Is All You Need For X-to-4D Generation",
+          "authors": [
+            "Qiaowei Miao",
+            "Kehan Li",
+            "Yawei Luo",
+            "Yi Yang"
+          ],
+          "summary": "Generative diffusion models excel at synthesizing high-quality images, videos, and 3D content under multimodal control. However, arbitrary user-defined modality-to-4D (X-to-4D) generation remains challenging due to the high cost of constructing diverse datasets and the limited scalability of existing methods. This paper presents Align4D, a flexible framework that translates any-modal input into coherent video-3D pairs, using video to guide 4D motion and 3D data to shape 4D geometry. Align4D introduces three key techniques: (1) Object Distance Alignment, which searches Video-Aligned and Multiview-Aligned Object Distances (VAOD/MAOD), respectively, to reconcile 4D renderings with video and the priors of multiview diffusion models; (2) Motion-Geometry Joint Alignment, which constrains known and unknown views through synchronized video and 3D inputs, ensuring consistent 4D generation; and (3) Asynchronous Optimization, which decouples Gaussian attribute and deformation network training to enhance motion and geometry fidelity. We further propose the X4D dataset, which integrates prompt, image, video, and 3D data for benchmarking. Experiments on X4D and Consistent4D demonstrate that Align4D achieves state-of-the-art quality and consistency in X-to-4D generation. Project page: https://miaoqiaowei.github.io/Align4D/.",
+          "published": "2026-07-02T17:59:57Z",
+          "updated": "2026-07-02T17:59:57Z",
+          "url": "https://arxiv.org/abs/2607.02516v1",
+          "categories": [
+            "cs.CV"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02516v1",
+            "pdf": "https://arxiv.org/pdf/2607.02516v1",
+            "code": "",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02515v1",
+          "title": "PointDiT: Pixel-Space Diffusion for Monocular Geometry Estimation",
+          "authors": [
+            "Haofei Xu",
+            "Rundi Wu",
+            "Philipp Henzler",
+            "Nikolai Kalischek",
+            "Michael Oechsle",
+            "Fabian Manhardt",
+            "Marc Pollefeys",
+            "Andreas Geiger",
+            "Federico Tombari",
+            "Michael Niemeyer"
+          ],
+          "summary": "State-of-the-art single-image 3D reconstruction methods often rely on complex hybrid architectures and loss functions, or compress geometry into latent spaces in order to leverage pre-trained latent diffusion models. In this work, we show that such architectural overhead and intricate loss formulations are unnecessary. We introduce a minimalist pixel-space Diffusion Transformer, built on a plain ViT, that operates directly on raw 3D point map patches and is conditioned on image tokens from a pre-trained DINOv3. Unlike existing latent diffusion approaches, we train our diffusion backbone entirely from scratch, eliminating the need for point map tokenizers. Despite its simplicity, our approach surpasses complex latent-based diffusion models while remaining significantly simpler than hybrid alternatives. Notably, it produces sharper geometric structure and is more robust in highly ambiguous regions, such as transparent objects.",
+          "published": "2026-07-02T17:59:56Z",
+          "updated": "2026-07-02T17:59:56Z",
+          "url": "https://arxiv.org/abs/2607.02515v1",
+          "categories": [
+            "cs.CV"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02515v1",
+            "pdf": "https://arxiv.org/pdf/2607.02515v1",
+            "code": "",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02514v1",
+          "title": "Distributed Attacks in Persistent-State AI Control",
+          "authors": [
+            "Josh Hills",
+            "Ida Caspary",
+            "Asa Cooper Stickland"
+          ],
+          "summary": "As AI coding agents become more autonomous, they increasingly ship code iteratively, with the codebase persisting across sessions. This persistence creates a new attack surface: a misaligned or prompt-injected agent can distribute attacks across pull requests (PRs) and time its payload for the PR with the best natural cover. To study the resulting dynamics, we introduce Iterative VibeCoding, a setting for AI control, the study of safely deploying capable but potentially untrusted AI. In Iterative VibeCoding, a coding agent builds software over a sequence of PRs in a persistent codebase while pursuing a covert side task. Our benchmark includes two task families: CLI tools and Flask web services, across 20 total task variations. We use Claude Sonnet 4.5 as the attack agent and GPT-4o as the monitor. We compare gradual attacks, which distribute the side task across PRs, against non-gradual attacks concentrated in a single PR. No single monitor is robust to both: which strategy evades best (success while evading the monitor) depends on the monitor type, so a defender cannot close off both gradual and non-gradual attacks with any one monitor. High evasion (>= 65%) generalizes across model attack agent backends (Sonnet 4.5, Gemini 3.1 Pro, Kimi K2.5), confirming this is a property of the persistent-state attack surface rather than a single model's capability. Evasion also remains high across state-of-the-art monitor models and the gap between gradual and non-gradual evasion widens for more capable models. We introduce a stateful link-tracker monitor that tracks suspicious buildup across PRs. On both task families, it detects gradual attacks substantially better than diff monitors that merely see more accumulated history. Combining this stronger monitor with trajectory monitors in a four-monitor ensemble reduces gradual-attack evasion from 93% under the weakest standard diff monitor to 47%.",
+          "published": "2026-07-02T17:59:56Z",
+          "updated": "2026-07-02T17:59:56Z",
+          "url": "https://arxiv.org/abs/2607.02514v1",
+          "categories": [
+            "cs.AI"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02514v1",
+            "pdf": "https://arxiv.org/pdf/2607.02514v1",
+            "code": "https://github.com/josh-hills/control-arena-persistent-state-eval",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02513v1",
+          "title": "LACUNA: A Testbed for Evaluating Localization Precision for LLM Unlearning",
+          "authors": [
+            "Matteo Boglioni",
+            "Thibault Rousset",
+            "Siva Reddy",
+            "Marius Mosbach",
+            "Verna Dankers"
+          ],
+          "summary": "LLMs memorize sensitive training data, including personally identifiable information (PII), creating a pressing need for reliable post hoc removal methods. Unlearning has emerged as a promising solution, with state-of-the-art(SOTA) methods often following a localize-first, unlearn-second paradigm that targets specific model parameters. However, existing benchmarks evaluate unlearning solely at the output level, leaving open the question of whether unlearning truly erases knowledge from a model's parameters or merely obfuscates it, a concern reinforced by the success of resurfacing attacks. To bridge this gap, we introduce LACUNA: the first unlearning testbed with ground-truth parameter-level localization. LACUNA injects PII of synthetic individuals into predefined parameters of 1B and 7B OLMo-based models via masked continual pretraining, enabling direct evaluation of whether unlearning targets the weights responsible for knowledge storage. We use LACUNA to benchmark current SOTA unlearning methods and find that, despite strong output-level performance, existing methods are highly imprecise and susceptible to resurfacing attacks. We further show that when localization is successful, even a simple gradient-based unlearning method achieves strong erasure and robustness to resurfacing attacks, highlighting the importance of precise unlearning. We release LACUNA to complement behavioral evaluations and drive further advances in robust, localization-based unlearning.",
+          "published": "2026-07-02T17:59:52Z",
+          "updated": "2026-07-02T17:59:52Z",
+          "url": "https://arxiv.org/abs/2607.02513v1",
+          "categories": [
+            "cs.CL",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02513v1",
+            "pdf": "https://arxiv.org/pdf/2607.02513v1",
+            "code": "https://github.com/McGill-NLP/LACUNA",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02512v1",
+          "title": "Program-as-Weights: A Programming Paradigm for Fuzzy Functions",
+          "authors": [
+            "Wentao Zhang",
+            "Liliana Hotsko",
+            "Woojeong Kim",
+            "Pengyu Nie",
+            "Stuart Shieber",
+            "Yuntian Deng"
+          ],
+          "summary": "Many everyday programming tasks resist clean rule-based implementation, such as alerting on important log lines, repairing malformed JSON, or ranking search results by intent, and are increasingly outsourced to large language model APIs at the cost of locality, reproducibility, and price. We propose fuzzy-function programming: compiling such a function from a natural-language specification into a compact, locally-executable neural artifact. We instantiate this paradigm with Program-as-Weights (PAW), in which a 4B compiler trained on FuzzyBench, a 10M-example dataset we release, emits parameter-efficient adapters for a frozen, lightweight interpreter. A 0.6B Qwen3 interpreter executing PAW programs matches the performance of direct prompting of Qwen3-32B, while using roughly one fiftieth of the inference memory and running at 30 tokens/s on a MacBook M3. PAW reframes the foundation model from a per-input problem solver into a tool builder: invoked once per function definition, it produces a small reusable artifact whose subsequent calls per function application are cheap and offline.",
+          "published": "2026-07-02T17:59:50Z",
+          "updated": "2026-07-02T17:59:50Z",
+          "url": "https://arxiv.org/abs/2607.02512v1",
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02512v1",
+            "pdf": "https://arxiv.org/pdf/2607.02512v1",
+            "code": "",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        },
+        {
+          "id": "http://arxiv.org/abs/2607.02510v1",
+          "title": "Online Safety Monitoring for LLMs",
+          "authors": [
+            "Mona Schirmer",
+            "Metod Jazbec",
+            "Alexander Timans",
+            "Christian Naesseth",
+            "Maja Waldron",
+            "Eric Nalisnick"
+          ],
+          "summary": "Despite alignment training, LLMs remain prone to generating unsafe outputs at deployment time. Monitoring outputs online and raising an alarm when safety can no longer be assumed is therefore critical. We study a simple real-time monitor that turns a verifier signal from an external model into an alarm decision by thresholding, with the threshold calibrated via risk control. In experiments on mathematical reasoning and red teaming datasets, we show that this simple design is competitive with more advanced monitors based on sequential hypothesis testing.",
+          "published": "2026-07-02T17:59:43Z",
+          "updated": "2026-07-02T17:59:43Z",
+          "url": "https://arxiv.org/abs/2607.02510v1",
+          "categories": [
+            "cs.AI",
+            "cs.CL",
+            "cs.LG",
+            "stat.AP",
+            "stat.ML"
+          ],
+          "links": {
+            "abs": "https://arxiv.org/abs/2607.02510v1",
+            "pdf": "https://arxiv.org/pdf/2607.02510v1",
+            "code": "",
+            "project": "",
+            "other": []
+          },
+          "summary_en": "",
+          "summary_zh": ""
+        }
+      ]
     }
   ]
 }

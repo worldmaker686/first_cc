@@ -1,1 +1,4 @@
 node_modules/
+.claude/settings.local.json
+paper-search/__pycache__/
+*.pyc
